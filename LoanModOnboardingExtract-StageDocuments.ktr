@@ -1,0 +1,4250 @@
+<transformation>
+  <info>
+    <name>LoanModOnboardingExtract-StageDocuments</name>
+    <description/>
+    <extended_description/>
+    <trans_version/>
+    <trans_type>Normal</trans_type>
+    <trans_status>0</trans_status>
+    <directory>/</directory>
+    <parameters>
+      <parameter>
+        <name>ACTION_ID</name>
+        <default_value>0</default_value>
+        <description/>
+      </parameter>
+      <parameter>
+        <name>JOB_EVENT_ID</name>
+        <default_value>01</default_value>
+        <description/>
+      </parameter>
+      <parameter>
+        <name>TRANSFORM_PARMS</name>
+        <default_value>&lt;params>&lt;process_date>2023-02-08&lt;/process_date>&lt;url>http://localhost:8080/api/loan-management/loan-mod-delta/&lt;/url>&lt;content_type>application/json&lt;/content_type>&lt;filter_sql>select distinct loan_id from stg_lmod_onboarding_extract where status_code = 4&lt;/filter_sql>&lt;/params></default_value>
+        <description/>
+      </parameter>
+    </parameters>
+    <log>
+      <trans-log-table>
+        <connection/>
+        <schema/>
+        <table/>
+        <size_limit_lines/>
+        <interval/>
+        <timeout_days/>
+        <field>
+          <id>ID_BATCH</id>
+          <enabled>Y</enabled>
+          <name>ID_BATCH</name>
+        </field>
+        <field>
+          <id>CHANNEL_ID</id>
+          <enabled>Y</enabled>
+          <name>CHANNEL_ID</name>
+        </field>
+        <field>
+          <id>TRANSNAME</id>
+          <enabled>Y</enabled>
+          <name>TRANSNAME</name>
+        </field>
+        <field>
+          <id>STATUS</id>
+          <enabled>Y</enabled>
+          <name>STATUS</name>
+        </field>
+        <field>
+          <id>LINES_READ</id>
+          <enabled>Y</enabled>
+          <name>LINES_READ</name>
+          <subject/>
+        </field>
+        <field>
+          <id>LINES_WRITTEN</id>
+          <enabled>Y</enabled>
+          <name>LINES_WRITTEN</name>
+          <subject/>
+        </field>
+        <field>
+          <id>LINES_UPDATED</id>
+          <enabled>Y</enabled>
+          <name>LINES_UPDATED</name>
+          <subject/>
+        </field>
+        <field>
+          <id>LINES_INPUT</id>
+          <enabled>Y</enabled>
+          <name>LINES_INPUT</name>
+          <subject/>
+        </field>
+        <field>
+          <id>LINES_OUTPUT</id>
+          <enabled>Y</enabled>
+          <name>LINES_OUTPUT</name>
+          <subject/>
+        </field>
+        <field>
+          <id>LINES_REJECTED</id>
+          <enabled>Y</enabled>
+          <name>LINES_REJECTED</name>
+          <subject/>
+        </field>
+        <field>
+          <id>ERRORS</id>
+          <enabled>Y</enabled>
+          <name>ERRORS</name>
+        </field>
+        <field>
+          <id>STARTDATE</id>
+          <enabled>Y</enabled>
+          <name>STARTDATE</name>
+        </field>
+        <field>
+          <id>ENDDATE</id>
+          <enabled>Y</enabled>
+          <name>ENDDATE</name>
+        </field>
+        <field>
+          <id>LOGDATE</id>
+          <enabled>Y</enabled>
+          <name>LOGDATE</name>
+        </field>
+        <field>
+          <id>DEPDATE</id>
+          <enabled>Y</enabled>
+          <name>DEPDATE</name>
+        </field>
+        <field>
+          <id>REPLAYDATE</id>
+          <enabled>Y</enabled>
+          <name>REPLAYDATE</name>
+        </field>
+        <field>
+          <id>LOG_FIELD</id>
+          <enabled>Y</enabled>
+          <name>LOG_FIELD</name>
+        </field>
+        <field>
+          <id>EXECUTING_SERVER</id>
+          <enabled>N</enabled>
+          <name>EXECUTING_SERVER</name>
+        </field>
+        <field>
+          <id>EXECUTING_USER</id>
+          <enabled>N</enabled>
+          <name>EXECUTING_USER</name>
+        </field>
+        <field>
+          <id>CLIENT</id>
+          <enabled>N</enabled>
+          <name>CLIENT</name>
+        </field>
+      </trans-log-table>
+      <perf-log-table>
+        <connection/>
+        <schema/>
+        <table/>
+        <interval/>
+        <timeout_days/>
+        <field>
+          <id>ID_BATCH</id>
+          <enabled>Y</enabled>
+          <name>ID_BATCH</name>
+        </field>
+        <field>
+          <id>SEQ_NR</id>
+          <enabled>Y</enabled>
+          <name>SEQ_NR</name>
+        </field>
+        <field>
+          <id>LOGDATE</id>
+          <enabled>Y</enabled>
+          <name>LOGDATE</name>
+        </field>
+        <field>
+          <id>TRANSNAME</id>
+          <enabled>Y</enabled>
+          <name>TRANSNAME</name>
+        </field>
+        <field>
+          <id>STEPNAME</id>
+          <enabled>Y</enabled>
+          <name>STEPNAME</name>
+        </field>
+        <field>
+          <id>STEP_COPY</id>
+          <enabled>Y</enabled>
+          <name>STEP_COPY</name>
+        </field>
+        <field>
+          <id>LINES_READ</id>
+          <enabled>Y</enabled>
+          <name>LINES_READ</name>
+        </field>
+        <field>
+          <id>LINES_WRITTEN</id>
+          <enabled>Y</enabled>
+          <name>LINES_WRITTEN</name>
+        </field>
+        <field>
+          <id>LINES_UPDATED</id>
+          <enabled>Y</enabled>
+          <name>LINES_UPDATED</name>
+        </field>
+        <field>
+          <id>LINES_INPUT</id>
+          <enabled>Y</enabled>
+          <name>LINES_INPUT</name>
+        </field>
+        <field>
+          <id>LINES_OUTPUT</id>
+          <enabled>Y</enabled>
+          <name>LINES_OUTPUT</name>
+        </field>
+        <field>
+          <id>LINES_REJECTED</id>
+          <enabled>Y</enabled>
+          <name>LINES_REJECTED</name>
+        </field>
+        <field>
+          <id>ERRORS</id>
+          <enabled>Y</enabled>
+          <name>ERRORS</name>
+        </field>
+        <field>
+          <id>INPUT_BUFFER_ROWS</id>
+          <enabled>Y</enabled>
+          <name>INPUT_BUFFER_ROWS</name>
+        </field>
+        <field>
+          <id>OUTPUT_BUFFER_ROWS</id>
+          <enabled>Y</enabled>
+          <name>OUTPUT_BUFFER_ROWS</name>
+        </field>
+      </perf-log-table>
+      <channel-log-table>
+        <connection/>
+        <schema/>
+        <table/>
+        <timeout_days/>
+        <field>
+          <id>ID_BATCH</id>
+          <enabled>Y</enabled>
+          <name>ID_BATCH</name>
+        </field>
+        <field>
+          <id>CHANNEL_ID</id>
+          <enabled>Y</enabled>
+          <name>CHANNEL_ID</name>
+        </field>
+        <field>
+          <id>LOG_DATE</id>
+          <enabled>Y</enabled>
+          <name>LOG_DATE</name>
+        </field>
+        <field>
+          <id>LOGGING_OBJECT_TYPE</id>
+          <enabled>Y</enabled>
+          <name>LOGGING_OBJECT_TYPE</name>
+        </field>
+        <field>
+          <id>OBJECT_NAME</id>
+          <enabled>Y</enabled>
+          <name>OBJECT_NAME</name>
+        </field>
+        <field>
+          <id>OBJECT_COPY</id>
+          <enabled>Y</enabled>
+          <name>OBJECT_COPY</name>
+        </field>
+        <field>
+          <id>REPOSITORY_DIRECTORY</id>
+          <enabled>Y</enabled>
+          <name>REPOSITORY_DIRECTORY</name>
+        </field>
+        <field>
+          <id>FILENAME</id>
+          <enabled>Y</enabled>
+          <name>FILENAME</name>
+        </field>
+        <field>
+          <id>OBJECT_ID</id>
+          <enabled>Y</enabled>
+          <name>OBJECT_ID</name>
+        </field>
+        <field>
+          <id>OBJECT_REVISION</id>
+          <enabled>Y</enabled>
+          <name>OBJECT_REVISION</name>
+        </field>
+        <field>
+          <id>PARENT_CHANNEL_ID</id>
+          <enabled>Y</enabled>
+          <name>PARENT_CHANNEL_ID</name>
+        </field>
+        <field>
+          <id>ROOT_CHANNEL_ID</id>
+          <enabled>Y</enabled>
+          <name>ROOT_CHANNEL_ID</name>
+        </field>
+      </channel-log-table>
+      <step-log-table>
+        <connection/>
+        <schema/>
+        <table/>
+        <timeout_days/>
+        <field>
+          <id>ID_BATCH</id>
+          <enabled>Y</enabled>
+          <name>ID_BATCH</name>
+        </field>
+        <field>
+          <id>CHANNEL_ID</id>
+          <enabled>Y</enabled>
+          <name>CHANNEL_ID</name>
+        </field>
+        <field>
+          <id>LOG_DATE</id>
+          <enabled>Y</enabled>
+          <name>LOG_DATE</name>
+        </field>
+        <field>
+          <id>TRANSNAME</id>
+          <enabled>Y</enabled>
+          <name>TRANSNAME</name>
+        </field>
+        <field>
+          <id>STEPNAME</id>
+          <enabled>Y</enabled>
+          <name>STEPNAME</name>
+        </field>
+        <field>
+          <id>STEP_COPY</id>
+          <enabled>Y</enabled>
+          <name>STEP_COPY</name>
+        </field>
+        <field>
+          <id>LINES_READ</id>
+          <enabled>Y</enabled>
+          <name>LINES_READ</name>
+        </field>
+        <field>
+          <id>LINES_WRITTEN</id>
+          <enabled>Y</enabled>
+          <name>LINES_WRITTEN</name>
+        </field>
+        <field>
+          <id>LINES_UPDATED</id>
+          <enabled>Y</enabled>
+          <name>LINES_UPDATED</name>
+        </field>
+        <field>
+          <id>LINES_INPUT</id>
+          <enabled>Y</enabled>
+          <name>LINES_INPUT</name>
+        </field>
+        <field>
+          <id>LINES_OUTPUT</id>
+          <enabled>Y</enabled>
+          <name>LINES_OUTPUT</name>
+        </field>
+        <field>
+          <id>LINES_REJECTED</id>
+          <enabled>Y</enabled>
+          <name>LINES_REJECTED</name>
+        </field>
+        <field>
+          <id>ERRORS</id>
+          <enabled>Y</enabled>
+          <name>ERRORS</name>
+        </field>
+        <field>
+          <id>LOG_FIELD</id>
+          <enabled>N</enabled>
+          <name>LOG_FIELD</name>
+        </field>
+      </step-log-table>
+      <metrics-log-table>
+        <connection/>
+        <schema/>
+        <table/>
+        <timeout_days/>
+        <field>
+          <id>ID_BATCH</id>
+          <enabled>Y</enabled>
+          <name>ID_BATCH</name>
+        </field>
+        <field>
+          <id>CHANNEL_ID</id>
+          <enabled>Y</enabled>
+          <name>CHANNEL_ID</name>
+        </field>
+        <field>
+          <id>LOG_DATE</id>
+          <enabled>Y</enabled>
+          <name>LOG_DATE</name>
+        </field>
+        <field>
+          <id>METRICS_DATE</id>
+          <enabled>Y</enabled>
+          <name>METRICS_DATE</name>
+        </field>
+        <field>
+          <id>METRICS_CODE</id>
+          <enabled>Y</enabled>
+          <name>METRICS_CODE</name>
+        </field>
+        <field>
+          <id>METRICS_DESCRIPTION</id>
+          <enabled>Y</enabled>
+          <name>METRICS_DESCRIPTION</name>
+        </field>
+        <field>
+          <id>METRICS_SUBJECT</id>
+          <enabled>Y</enabled>
+          <name>METRICS_SUBJECT</name>
+        </field>
+        <field>
+          <id>METRICS_TYPE</id>
+          <enabled>Y</enabled>
+          <name>METRICS_TYPE</name>
+        </field>
+        <field>
+          <id>METRICS_VALUE</id>
+          <enabled>Y</enabled>
+          <name>METRICS_VALUE</name>
+        </field>
+      </metrics-log-table>
+    </log>
+    <maxdate>
+      <connection/>
+      <table/>
+      <field/>
+      <offset>0.0</offset>
+      <maxdiff>0.0</maxdiff>
+    </maxdate>
+    <size_rowset>10000</size_rowset>
+    <sleep_time_empty>50</sleep_time_empty>
+    <sleep_time_full>50</sleep_time_full>
+    <unique_connections>N</unique_connections>
+    <feedback_shown>Y</feedback_shown>
+    <feedback_size>50000</feedback_size>
+    <using_thread_priorities>Y</using_thread_priorities>
+    <shared_objects_file/>
+    <capture_step_performance>N</capture_step_performance>
+    <step_performance_capturing_delay>1000</step_performance_capturing_delay>
+    <step_performance_capturing_size_limit>100</step_performance_capturing_size_limit>
+    <dependencies>
+    </dependencies>
+    <partitionschemas>
+    </partitionschemas>
+    <slaveservers>
+    </slaveservers>
+    <clusterschemas>
+    </clusterschemas>
+    <created_user>-</created_user>
+    <created_date>2021/02/03 10:12:04.878</created_date>
+    <modified_user>-</modified_user>
+    <modified_date>2025/05/15 18:54:53.825</modified_date>
+    <key_for_session_key>H4sIAAAAAAAAAAMAAAAAAAAAAAA=</key_for_session_key>
+    <is_key_private>N</is_key_private>
+  </info>
+  <notepads>
+  </notepads>
+  <connection>
+    <name>SUMMIT_TWO</name>
+    <server>localhost</server>
+    <type>POSTGRESQL</type>
+    <access>Native</access>
+    <database>postgres</database>
+    <port>6432</port>
+    <username>rdsadmin</username>
+    <password>Encrypted 2be98afc86ad79d97bf1ebc75cdc3fd89</password>
+    <servername/>
+    <data_tablespace/>
+    <index_tablespace/>
+    <attributes>
+      <attribute>
+        <code>FORCE_IDENTIFIERS_TO_LOWERCASE</code>
+        <attribute>N</attribute>
+      </attribute>
+      <attribute>
+        <code>FORCE_IDENTIFIERS_TO_UPPERCASE</code>
+        <attribute>N</attribute>
+      </attribute>
+      <attribute>
+        <code>IS_CLUSTERED</code>
+        <attribute>N</attribute>
+      </attribute>
+      <attribute>
+        <code>PORT_NUMBER</code>
+        <attribute>6432</attribute>
+      </attribute>
+      <attribute>
+        <code>PRESERVE_RESERVED_WORD_CASE</code>
+        <attribute>Y</attribute>
+      </attribute>
+      <attribute>
+        <code>QUOTE_ALL_FIELDS</code>
+        <attribute>N</attribute>
+      </attribute>
+      <attribute>
+        <code>SUPPORTS_BOOLEAN_DATA_TYPE</code>
+        <attribute>Y</attribute>
+      </attribute>
+      <attribute>
+        <code>SUPPORTS_TIMESTAMP_DATA_TYPE</code>
+        <attribute>Y</attribute>
+      </attribute>
+      <attribute>
+        <code>USE_POOLING</code>
+        <attribute>N</attribute>
+      </attribute>
+    </attributes>
+  </connection>
+  <order>
+    <hop>
+      <from>Alter Data Types</from>
+      <to>Get data from XML</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Get Params from Parent Job</from>
+      <to>Prune Leading Zeroes</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Get data from XML</from>
+      <to>HTTP client</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Get data from XML</from>
+      <to>Dynamic SQL row </to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Get data from XML</from>
+      <to>Write Config</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Get the Party Started</from>
+      <to>Get Params from Parent Job</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Prune Leading Zeroes</from>
+      <to>Alter Data Types</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Filter rows - Is Loan Relation Parent Row </from>
+      <to>Select values 2</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Select values 2</from>
+      <to>Sort rows - Loan ID - JSON</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Dynamic SQL row </from>
+      <to>Select values - Loan ID Filter</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Merge Join</from>
+      <to>Filter rows - Is New</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Select values - Loan ID Filter</from>
+      <to>Sort rows - Loan ID - Filter Query</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Sort rows - Loan ID - Filter Query</from>
+      <to>Merge Join</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Sort rows - Loan ID - JSON</from>
+      <to>Merge Join</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Add Stage Table Constants</from>
+      <to>Get FM_TENANT Env Var</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Filter rows - Is New</from>
+      <to>Add Stage Table Constants</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Filter rows - Is New</from>
+      <to>Dummy (Skip Loan Already Archived)</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Get FM_TENANT Env Var</from>
+      <to>Get System Data - RIGHT_NOW</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Get System Data - RIGHT_NOW</from>
+      <to>Select values</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Select values</from>
+      <to>Blocking Step 2</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Blocking Step 2</from>
+      <to>Sort rows</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Sort rows</from>
+      <to>Table output</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Table output</from>
+      <to>Blocking Step 3</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Add Stage Table Constants - JSON ERROR</from>
+      <to>Update</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Blocking Step 3</from>
+      <to>Execute SQL script - Insert JSONB</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Execute SQL script - Insert JSONB</from>
+      <to>Filter rows - Update Success</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Filter rows - Update None</from>
+      <to>Add Stage Table Constants - JSON ERROR</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Filter rows - Update None</from>
+      <to>Write to log - Multiple Updates</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Filter rows - Update Success</from>
+      <to>Filter rows - Update None</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Filter rows - Update Success</from>
+      <to>Write to log - Debug</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Write to log - Multiple Updates</from>
+      <to>Abort - Multiple Updates</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Block this step until steps finish 2</from>
+      <to>Output steps metrics</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Group by 2</from>
+      <to>Set Message</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Join Rows (cartesian product)</from>
+      <to>Modified Java Script Value</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Join Rows (cartesian product) 2</from>
+      <to>Copy rows to result</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Modified Java Script Value</from>
+      <to>Group by 2</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Output steps metrics</from>
+      <to>Join Rows (cartesian product)</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Set Message</from>
+      <to>Join Rows (cartesian product) 2</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Write Config</from>
+      <to>Join Rows (cartesian product)</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Write Config</from>
+      <to>Join Rows (cartesian product) 2</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Parse More Added Relation Fields</from>
+      <to>Append streams</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Pluck Out Loan Mod Fields</from>
+      <to>Parse More Added Relation Fields</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Pluck Out Loan Mod Fields</from>
+      <to>Parse More Removed Relation Fields</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Pluck Out Loan Mod Fields</from>
+      <to>Parse More Modified Relation Fields</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Parse More Removed Relation Fields</from>
+      <to>Append streams</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Append streams</from>
+      <to>Append streams 2</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Parse More Modified Relation Fields</from>
+      <to>Append streams 2</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Append streams 2</from>
+      <to>Filter rows - Is Loan Relation Parent Row </to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>HTTP client</from>
+      <to>Pluck Out Loan Mod Fields</to>
+      <enabled>Y</enabled>
+    </hop>
+  </order>
+  <step>
+    <name>Abort - Multiple Updates</name>
+    <type>Abort</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <row_threshold>0</row_threshold>
+    <message>ERROR: Update JSONB returned multiple rows when expected to update only one</message>
+    <always_log_rows>Y</always_log_rows>
+    <abort_option>ABORT_WITH_ERROR</abort_option>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>1408</xloc>
+      <yloc>784</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Add Stage Table Constants</name>
+    <type>Constant</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <fields>
+      <field>
+        <name>STATUS_CODE</name>
+        <type>Integer</type>
+        <format/>
+        <currency/>
+        <decimal/>
+        <group/>
+        <nullif>0</nullif>
+        <length>-1</length>
+        <precision>-1</precision>
+        <set_empty_string>N</set_empty_string>
+      </field>
+      <field>
+        <name>STATUS_MESSAGE</name>
+        <type>String</type>
+        <format/>
+        <currency/>
+        <decimal/>
+        <group/>
+        <nullif>Staged</nullif>
+        <length>-1</length>
+        <precision>-1</precision>
+        <set_empty_string>N</set_empty_string>
+      </field>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>288</xloc>
+      <yloc>960</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Add Stage Table Constants - JSON ERROR</name>
+    <type>Constant</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <fields>
+      <field>
+        <name>JSON_ERROR_STATUS_CODE</name>
+        <type>Integer</type>
+        <format/>
+        <currency/>
+        <decimal/>
+        <group/>
+        <nullif>911</nullif>
+        <length>-1</length>
+        <precision>-1</precision>
+        <set_empty_string>N</set_empty_string>
+      </field>
+      <field>
+        <name>JSON_ERROR_STATUS_MESSAGE</name>
+        <type>String</type>
+        <format/>
+        <currency/>
+        <decimal/>
+        <group/>
+        <nullif>ERROR: Could not add JSONB to stage record</nullif>
+        <length>-1</length>
+        <precision>-1</precision>
+        <set_empty_string>N</set_empty_string>
+      </field>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>1184</xloc>
+      <yloc>1008</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Alter Data Types</name>
+    <type>SelectValues</type>
+    <description/>
+    <distribute>N</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <fields>
+      <select_unspecified>N</select_unspecified>
+      <meta>
+        <name>TRIMMED_JOB_EVENT_ID</name>
+        <rename>TRIMMED_JOB_EVENT_ID</rename>
+        <type>Integer</type>
+        <length>-2</length>
+        <precision>0</precision>
+        <conversion_mask/>
+        <date_format_lenient>false</date_format_lenient>
+        <date_format_locale/>
+        <date_format_timezone/>
+        <lenient_string_to_number>false</lenient_string_to_number>
+        <encoding/>
+        <decimal_symbol/>
+        <grouping_symbol/>
+        <currency_symbol/>
+        <storage_type/>
+      </meta>
+      <meta>
+        <name>ACTION_ID</name>
+        <rename>ACTION_ID</rename>
+        <type>Integer</type>
+        <length>-2</length>
+        <precision>-2</precision>
+        <conversion_mask/>
+        <date_format_lenient>false</date_format_lenient>
+        <date_format_locale/>
+        <date_format_timezone/>
+        <lenient_string_to_number>false</lenient_string_to_number>
+        <encoding/>
+        <decimal_symbol/>
+        <grouping_symbol/>
+        <currency_symbol/>
+        <storage_type/>
+      </meta>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>848</xloc>
+      <yloc>304</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Block this step until steps finish 2</name>
+    <type>BlockUntilStepsFinish</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <steps>
+      <step>
+        <name>Table output</name>
+        <CopyNr>0</CopyNr>
+      </step>
+      <step>
+        <name>Dummy (Skip Loan Already Archived)</name>
+        <CopyNr>0</CopyNr>
+      </step>
+    </steps>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>1488</xloc>
+      <yloc>448</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Blocking Step 2</name>
+    <type>BlockingStep</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <pass_all_rows>Y</pass_all_rows>
+    <directory>%%java.io.tmpdir%%</directory>
+    <prefix>block</prefix>
+    <cache_size>5000</cache_size>
+    <compress>Y</compress>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>432</xloc>
+      <yloc>1184</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Blocking Step 3</name>
+    <type>BlockingStep</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <pass_all_rows>Y</pass_all_rows>
+    <directory>%%java.io.tmpdir%%</directory>
+    <prefix>block</prefix>
+    <cache_size>5000</cache_size>
+    <compress>Y</compress>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>960</xloc>
+      <yloc>1184</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Copy rows to result</name>
+    <type>RowsToResult</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>2240</xloc>
+      <yloc>528</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Dummy (Skip Loan Already Archived)</name>
+    <type>Dummy</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>624</xloc>
+      <yloc>880</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Dynamic SQL row </name>
+    <type>DynamicSQLRow</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <connection>SUMMIT_TWO</connection>
+    <rowlimit>0</rowlimit>
+    <sql>select distinct loan_id from stg_lmod_onboarding_extract where status_code = 4</sql>
+    <outer_join>N</outer_join>
+    <replace_vars>N</replace_vars>
+    <sql_fieldname>FILTER_SQL</sql_fieldname>
+    <query_only_on_change>N</query_only_on_change>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>1008</xloc>
+      <yloc>768</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Execute SQL script - Insert JSONB</name>
+    <type>ExecSQL</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <connection>SUMMIT_TWO</connection>
+    <execute_each_row>Y</execute_each_row>
+    <single_statement>N</single_statement>
+    <replace_variables>N</replace_variables>
+    <quoteString>N</quoteString>
+    <sql>update stg_lmod_onboarding_extract 
+set collateral = ?::jsonb
+where id = ?</sql>
+    <set_params>Y</set_params>
+    <insert_field/>
+    <update_field>rowsUpdated</update_field>
+    <delete_field/>
+    <read_field/>
+    <arguments>
+      <argument>
+        <name>collateral</name>
+      </argument>
+      <argument>
+        <name>stg_lmod_onboarding_extract_id</name>
+      </argument>
+    </arguments>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>1184</xloc>
+      <yloc>1184</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Filter rows - Is Loan Relation Parent Row </name>
+    <type>FilterRows</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <send_true_to/>
+    <send_false_to>Select values 2</send_false_to>
+    <compare>
+      <condition>
+        <negated>N</negated>
+        <leftvalue>ignoreParentRow</leftvalue>
+        <function>=</function>
+        <rightvalue/>
+        <value>
+          <name>constant</name>
+          <type>String</type>
+          <text>Y</text>
+          <length>-1</length>
+          <precision>-1</precision>
+          <isnull>N</isnull>
+          <mask/>
+        </value>
+      </condition>
+    </compare>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>288</xloc>
+      <yloc>528</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Filter rows - Is New</name>
+    <type>FilterRows</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <send_true_to>Add Stage Table Constants</send_true_to>
+    <send_false_to>Dummy (Skip Loan Already Archived)</send_false_to>
+    <compare>
+      <condition>
+        <negated>N</negated>
+        <leftvalue>loan_id_filter</leftvalue>
+        <function>IS NULL</function>
+        <rightvalue/>
+      </condition>
+    </compare>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>288</xloc>
+      <yloc>880</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Filter rows - Update None</name>
+    <type>FilterRows</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <send_true_to>Add Stage Table Constants - JSON ERROR</send_true_to>
+    <send_false_to>Write to log - Multiple Updates</send_false_to>
+    <compare>
+      <condition>
+        <negated>N</negated>
+        <leftvalue>rowsUpdated</leftvalue>
+        <function>=</function>
+        <rightvalue/>
+        <value>
+          <name>constant</name>
+          <type>Integer</type>
+          <text>0</text>
+          <length>-1</length>
+          <precision>0</precision>
+          <isnull>N</isnull>
+          <mask>####0;-####0</mask>
+        </value>
+      </condition>
+    </compare>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>1408</xloc>
+      <yloc>1008</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Filter rows - Update Success</name>
+    <type>FilterRows</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <send_true_to>Write to log - Debug</send_true_to>
+    <send_false_to>Filter rows - Update None</send_false_to>
+    <compare>
+      <condition>
+        <negated>N</negated>
+        <leftvalue>rowsUpdated</leftvalue>
+        <function>=</function>
+        <rightvalue/>
+        <value>
+          <name>constant</name>
+          <type>Integer</type>
+          <text>1</text>
+          <length>-1</length>
+          <precision>0</precision>
+          <isnull>N</isnull>
+          <mask>####0;-####0</mask>
+        </value>
+      </condition>
+    </compare>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>1408</xloc>
+      <yloc>1184</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Get FM_TENANT Env Var</name>
+    <type>GetVariable</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <fields>
+      <field>
+        <name>organization_id</name>
+        <variable>${FM_TENANT}</variable>
+        <type>String</type>
+        <format/>
+        <currency/>
+        <decimal/>
+        <group/>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>288</xloc>
+      <yloc>1024</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Get Params from Parent Job</name>
+    <type>GetVariable</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <fields>
+      <field>
+        <name>JOB_EVENT_ID</name>
+        <variable>${JOB_EVENT_ID}</variable>
+        <type>String</type>
+        <format/>
+        <currency/>
+        <decimal/>
+        <group/>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>TRANSFORM_PARMS</name>
+        <variable>${TRANSFORM_PARMS}</variable>
+        <type>String</type>
+        <format/>
+        <currency/>
+        <decimal/>
+        <group/>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+      <field>
+        <name>ACTION_ID</name>
+        <variable>${ACTION_ID}</variable>
+        <type>String</type>
+        <format/>
+        <currency/>
+        <decimal/>
+        <group/>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+      </field>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>512</xloc>
+      <yloc>304</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Get System Data - RIGHT_NOW</name>
+    <type>SystemInfo</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <fields>
+      <field>
+        <name>RIGHT_NOW</name>
+        <type>system date (fixed)</type>
+      </field>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>288</xloc>
+      <yloc>1104</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Get data from XML</name>
+    <type>getXMLData</type>
+    <description/>
+    <distribute>N</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <include>N</include>
+    <include_field/>
+    <rownum>N</rownum>
+    <addresultfile>N</addresultfile>
+    <namespaceaware>N</namespaceaware>
+    <ignorecomments>N</ignorecomments>
+    <readurl>N</readurl>
+    <validating>N</validating>
+    <usetoken>N</usetoken>
+    <IsIgnoreEmptyFile>N</IsIgnoreEmptyFile>
+    <doNotFailIfNoFile>Y</doNotFailIfNoFile>
+    <rownum_field/>
+    <encoding>UTF-8</encoding>
+    <file>
+      <name/>
+      <filemask/>
+      <exclude_filemask/>
+      <file_required>N</file_required>
+      <include_subfolders>N</include_subfolders>
+    </file>
+    <fields>
+      <field>
+        <name>URL</name>
+        <xpath>//url</xpath>
+        <element_type>node</element_type>
+        <result_type>valueof</result_type>
+        <type>String</type>
+        <format/>
+        <currency/>
+        <decimal/>
+        <group/>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>both</trim_type>
+        <repeat>N</repeat>
+      </field>
+      <field>
+        <name>FILTER_SQL</name>
+        <xpath>//filter_sql</xpath>
+        <element_type>node</element_type>
+        <result_type>valueof</result_type>
+        <type>String</type>
+        <format/>
+        <currency/>
+        <decimal/>
+        <group/>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>both</trim_type>
+        <repeat>N</repeat>
+      </field>
+      <field>
+        <name>PROCESS_DATE</name>
+        <xpath>//process_date</xpath>
+        <element_type>node</element_type>
+        <result_type>valueof</result_type>
+        <type>Date</type>
+        <format>yyyy-MM-dd</format>
+        <currency/>
+        <decimal/>
+        <group/>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>both</trim_type>
+        <repeat>N</repeat>
+      </field>
+    </fields>
+    <limit>0</limit>
+    <loopxpath>//params</loopxpath>
+    <IsInFields>Y</IsInFields>
+    <IsAFile>N</IsAFile>
+    <XmlField>TRANSFORM_PARMS</XmlField>
+    <prunePath/>
+    <shortFileFieldName/>
+    <pathFieldName/>
+    <hiddenFieldName/>
+    <lastModificationTimeFieldName/>
+    <uriNameFieldName/>
+    <rootUriNameFieldName/>
+    <extensionFieldName/>
+    <sizeFieldName/>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>1008</xloc>
+      <yloc>304</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Get the Party Started</name>
+    <type>RowGenerator</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <fields>
+      <field>
+        <name>FOO</name>
+        <type>String</type>
+        <format/>
+        <currency/>
+        <decimal/>
+        <group/>
+        <nullif/>
+        <length>-1</length>
+        <precision>-1</precision>
+        <set_empty_string>N</set_empty_string>
+      </field>
+      <field>
+        <name>AP</name>
+        <type>String</type>
+        <format/>
+        <currency/>
+        <decimal/>
+        <group/>
+        <nullif>TYPE=COPY|host_name=HOST|host_port=PORT|host_location=LOCATION|host_file_regex=FILE_REGEX|creds_userid=USERID|creds_pwd=PWD</nullif>
+        <length>-1</length>
+        <precision>-1</precision>
+        <set_empty_string>N</set_empty_string>
+      </field>
+    </fields>
+    <limit>1</limit>
+    <never_ending>N</never_ending>
+    <interval_in_ms>5000</interval_in_ms>
+    <row_time_field>now</row_time_field>
+    <last_time_field>FiveSecondsAgo</last_time_field>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>320</xloc>
+      <yloc>304</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Group by 2</name>
+    <type>GroupBy</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <all_rows>N</all_rows>
+    <ignore_aggregate>N</ignore_aggregate>
+    <field_ignore/>
+    <directory>%%java.io.tmpdir%%</directory>
+    <prefix>grp</prefix>
+    <add_linenr>N</add_linenr>
+    <linenr_fieldname/>
+    <give_back_row>N</give_back_row>
+    <group>
+      <field>
+        <name>FOO</name>
+      </field>
+    </group>
+    <fields>
+      <field>
+        <aggregate>TRANSFORM_MSG</aggregate>
+        <subject>XML_SNIPPET</subject>
+        <type>CONCAT_STRING</type>
+        <valuefield> </valuefield>
+      </field>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>1872</xloc>
+      <yloc>656</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>HTTP client</name>
+    <type>HTTP</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <url>http://localhost:8080/api/loan-management/loan-mod-delta/</url>
+    <urlInField>Y</urlInField>
+    <urlField>URL</urlField>
+    <encoding>UTF-8</encoding>
+    <httpLogin/>
+    <httpPassword>Encrypted </httpPassword>
+    <proxyHost/>
+    <proxyPort/>
+    <socketTimeout>10000</socketTimeout>
+    <connectionTimeout>10000</connectionTimeout>
+    <closeIdleConnectionsTime>-1</closeIdleConnectionsTime>
+    <lookup>
+    </lookup>
+    <result>
+      <name>RESPONSE_JSON</name>
+      <code/>
+      <response_time/>
+      <response_header/>
+    </result>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>928</xloc>
+      <yloc>480</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Join Rows (cartesian product)</name>
+    <type>JoinRows</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <directory>%%java.io.tmpdir%%</directory>
+    <prefix>out</prefix>
+    <cache_size>500</cache_size>
+    <main/>
+    <compare>
+      <condition>
+        <negated>N</negated>
+        <leftvalue/>
+        <function>=</function>
+        <rightvalue/>
+      </condition>
+    </compare>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>1712</xloc>
+      <yloc>560</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Join Rows (cartesian product) 2</name>
+    <type>JoinRows</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <directory>%%java.io.tmpdir%%</directory>
+    <prefix>out</prefix>
+    <cache_size>500</cache_size>
+    <main>Write Config</main>
+    <compare>
+      <condition>
+        <negated>N</negated>
+        <leftvalue/>
+        <function>=</function>
+        <rightvalue/>
+      </condition>
+    </compare>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>1968</xloc>
+      <yloc>528</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Merge Join</name>
+    <type>MergeJoin</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <join_type>LEFT OUTER</join_type>
+    <step1>Sort rows - Loan ID - JSON</step1>
+    <step2>Sort rows - Loan ID - Filter Query</step2>
+    <keys_1>
+      <key>loan_id</key>
+    </keys_1>
+    <keys_2>
+      <key>loan_id_filter</key>
+    </keys_2>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>288</xloc>
+      <yloc>768</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Modified Java Script Value</name>
+    <type>ScriptValueMod</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <compatible>N</compatible>
+    <optimizationLevel>9</optimizationLevel>
+    <jsScripts>
+      <jsScript>
+        <jsScript_type>0</jsScript_type>
+        <jsScript_name>Script 1</jsScript_name>
+        <jsScript_script>XML_SNIPPET = "&lt;foo/>";
+
+if (StepName == "Table output") {
+  XML_SNIPPET = "&lt;RowsSelectedCnt>" + Lineswritten + "&lt;/RowsSelectedCnt>"
+}
+else if (StepName == "Dummy (Skip Loan Already Archived)"){
+  XML_SNIPPET = "&lt;SkipLoanAlreadyArchivedCnt>" + Lineswritten + "&lt;/SkipLoanAlreadyArchivedCnt>"
+}
+
+XML_SNIPPET = XML_SNIPPET + "&lt;ProcessDate>" + date2str(PROCESS_DATE, "yyyy-MM-dd") + "&lt;/ProcessDate>"
+
+FOO = "FOO";</jsScript_script>
+      </jsScript>
+    </jsScripts>
+    <fields>
+      <field>
+        <name>XML_SNIPPET</name>
+        <rename>XML_SNIPPET</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>FOO</name>
+        <rename>FOO</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>1712</xloc>
+      <yloc>656</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Output steps metrics</name>
+    <type>StepsMetrics</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <steps>
+      <step>
+        <name>Table output</name>
+        <copyNr>0</copyNr>
+        <stepRequired>N</stepRequired>
+      </step>
+      <step>
+        <name>Dummy (Skip Loan Already Archived)</name>
+        <copyNr>0</copyNr>
+        <stepRequired>N</stepRequired>
+      </step>
+    </steps>
+    <stepnamefield>StepName</stepnamefield>
+    <stepidfield>Stepid</stepidfield>
+    <steplinesinputfield>Linesinput</steplinesinputfield>
+    <steplinesoutputfield>Linesoutput</steplinesoutputfield>
+    <steplinesreadfield>Linesread</steplinesreadfield>
+    <steplinesupdatedfield>Linesupdated</steplinesupdatedfield>
+    <steplineswrittentfield>Lineswritten</steplineswrittentfield>
+    <steplineserrorsfield>Linesrejected</steplineserrorsfield>
+    <stepsecondsfield>Duration</stepsecondsfield>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>1712</xloc>
+      <yloc>448</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Parse More Collateral Fields</name>
+    <type>ScriptValueMod</type>
+    <description/>
+    <distribute>N</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <compatible>N</compatible>
+    <optimizationLevel>9</optimizationLevel>
+    <jsScripts>
+      <jsScript>
+        <jsScript_type>0</jsScript_type>
+        <jsScript_name>Script 1</jsScript_name>
+        <jsScript_script>//Script here
+var ignoreParentRow = 'Y'
+var numCollaterals = 0
+var collateral_added_id = null
+var collateral_added_description = null
+var collateral_added_lien_position = null
+var collateral_added_is_real_estate = null
+var collateral_added_collateral_type= null
+var collateral_added_address_id = null
+
+if (collateral_added){
+
+   var collateralAddedJsonArray = JSON.parse(collateral_added);
+ 	numCollaterals = collateralAddedJsonArray.length;
+
+ //basic logging
+ writeToLog("b", "Num Relations: " + numCollaterals);
+
+ for (var i = 0; i &lt; numCollaterals; i++){
+   collateral_added_id                            	 = collateralAddedJsonArray[i].id
+   collateral_added_description                      = collateralAddedJsonArray[i].description
+   collateral_added_lien_position                    = collateralAddedJsonArray[i].lien_position
+   collateral_added_is_real_estate                   = collateralAddedJsonArray[i].is_real_estate
+   collateral_added_collateral_type                  = collateralAddedJsonArray[i].collateral_type
+   collateral_added_address_id                       = collateralAddedJsonArray[i].address
+ 
+   newRow = createRowCopy(getOutputRowMeta().size());
+   var rowIndex = getInputRowMeta().size();
+
+   //ignoreParentRow
+   newRow[rowIndex++] = "N"
+   //indexRelations
+   newRow[rowIndex++] = collateral_added_id
+   newRow[rowIndex++] = collateral_added_description
+   newRow[rowIndex++] = collateral_added_lien_position
+   newRow[rowIndex++] = collateral_added_is_real_estate
+   newRow[rowIndex++] = collateral_added_collateral_type
+   newRow[rowIndex++] = collateral_added_address_id
+
+   putRow(newRow);
+
+ } //end relations[] loop
+ }
+
+</jsScript_script>
+      </jsScript>
+    </jsScripts>
+    <fields>
+      <field>
+        <name>ignoreParentRow</name>
+        <rename>ignoreParentRow</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>collateral_added_id</name>
+        <rename>collateral_added_id</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>collateral_added_description</name>
+        <rename>collateral_added_description</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>collateral_added_lien_position</name>
+        <rename>collateral_added_lien_position</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>collateral_added_is_real_estate</name>
+        <rename>collateral_added_is_real_estate</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>collateral_added_collateral_type</name>
+        <rename>collateral_added_collateral_type</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>collateral_added_address_id</name>
+        <rename>collateral_added_address_id</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>832</xloc>
+      <yloc>192</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Prune Leading Zeroes</name>
+    <type>Janino</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <formula>
+      <field_name>TRIMMED_JOB_EVENT_ID</field_name>
+      <formula_string>Long.parseLong(JOB_EVENT_ID.trim().replaceFirst ("^0*", ""))</formula_string>
+      <value_type>Integer</value_type>
+      <value_length>-1</value_length>
+      <value_precision>-1</value_precision>
+      <replace_field/>
+    </formula>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>720</xloc>
+      <yloc>304</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Select values</name>
+    <type>SelectValues</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <fields>
+      <field>
+        <name>TRIMMED_JOB_EVENT_ID</name>
+        <rename/>
+      </field>
+      <field>
+        <name>loan_id</name>
+        <rename/>
+      </field>
+      <field>
+        <name>loan_application_number</name>
+        <rename/>
+      </field>
+      <field>
+        <name>relation_added_id</name>
+        <rename/>
+      </field>
+      <field>
+        <name>relation_added_relation_type</name>
+        <rename/>
+      </field>
+      <field>
+        <name>relation_added_ownership_percentage</name>
+        <rename/>
+      </field>
+      <field>
+        <name>relation_added_dob</name>
+        <rename/>
+      </field>
+      <field>
+        <name>relation_added_first_name</name>
+        <rename/>
+      </field>
+      <field>
+        <name>relation_added_last_name</name>
+        <rename/>
+      </field>
+      <field>
+        <name>relation_added_non_us_person</name>
+        <rename/>
+      </field>
+      <field>
+        <name>relation_added_work_phone</name>
+        <rename/>
+      </field>
+      <field>
+        <name>relation_added_cell_phone</name>
+        <rename/>
+      </field>
+      <field>
+        <name>relation_added_relationship_code</name>
+        <rename/>
+      </field>
+      <field>
+        <name>relation_added_position</name>
+        <rename/>
+      </field>
+      <field>
+        <name>relation_added_tin</name>
+        <rename/>
+      </field>
+      <field>
+        <name>relation_added_tin_type</name>
+        <rename/>
+      </field>
+      <field>
+        <name>relation_added_naics_code</name>
+        <rename/>
+      </field>
+      <field>
+        <name>relation_added_naics_code_display</name>
+        <rename/>
+      </field>
+      <field>
+        <name>relation_added_is_ben_owner_by_control</name>
+        <rename/>
+      </field>
+      <field>
+        <name>relation_added_is_ben_owner_by_percentage</name>
+        <rename/>
+      </field>
+      <field>
+        <name>relation_added_fico_score</name>
+        <rename/>
+      </field>
+      <field>
+        <name>relation_added_sbss_score</name>
+        <rename/>
+      </field>
+      <field>
+        <name>STATUS_CODE</name>
+        <rename/>
+      </field>
+      <field>
+        <name>STATUS_MESSAGE</name>
+        <rename/>
+      </field>
+      <field>
+        <name>organization_id</name>
+        <rename/>
+      </field>
+      <field>
+        <name>RIGHT_NOW</name>
+        <rename/>
+      </field>
+      <field>
+        <name>loan_mod_identifier</name>
+        <rename/>
+      </field>
+      <field>
+        <name>collateral</name>
+        <rename/>
+      </field>
+      <field>
+        <name>PROCESS_DATE</name>
+        <rename/>
+      </field>
+      <select_unspecified>N</select_unspecified>
+      <meta>
+        <name>relation_added_is_ben_owner_by_control</name>
+        <rename>relation_added_is_ben_owner_by_control</rename>
+        <type>Boolean</type>
+        <length>-2</length>
+        <precision>-2</precision>
+        <conversion_mask/>
+        <date_format_lenient>false</date_format_lenient>
+        <date_format_locale/>
+        <date_format_timezone/>
+        <lenient_string_to_number>false</lenient_string_to_number>
+        <encoding/>
+        <decimal_symbol/>
+        <grouping_symbol/>
+        <currency_symbol/>
+        <storage_type/>
+      </meta>
+      <meta>
+        <name>relation_added_is_ben_owner_by_percentage</name>
+        <rename>relation_added_is_ben_owner_by_percentage</rename>
+        <type>Boolean</type>
+        <length>-2</length>
+        <precision>-2</precision>
+        <conversion_mask/>
+        <date_format_lenient>false</date_format_lenient>
+        <date_format_locale/>
+        <date_format_timezone/>
+        <lenient_string_to_number>false</lenient_string_to_number>
+        <encoding/>
+        <decimal_symbol/>
+        <grouping_symbol/>
+        <currency_symbol/>
+        <storage_type/>
+      </meta>
+      <meta>
+        <name>relation_added_fico_score</name>
+        <rename>relation_added_fico_score</rename>
+        <type>Number</type>
+        <length>-2</length>
+        <precision>-2</precision>
+        <conversion_mask/>
+        <date_format_lenient>false</date_format_lenient>
+        <date_format_locale/>
+        <date_format_timezone/>
+        <lenient_string_to_number>false</lenient_string_to_number>
+        <encoding/>
+        <decimal_symbol/>
+        <grouping_symbol/>
+        <currency_symbol/>
+        <storage_type/>
+      </meta>
+      <meta>
+        <name>relation_added_sbss_score</name>
+        <rename>relation_added_sbss_score</rename>
+        <type>Number</type>
+        <length>-2</length>
+        <precision>-2</precision>
+        <conversion_mask/>
+        <date_format_lenient>false</date_format_lenient>
+        <date_format_locale/>
+        <date_format_timezone/>
+        <lenient_string_to_number>false</lenient_string_to_number>
+        <encoding/>
+        <decimal_symbol/>
+        <grouping_symbol/>
+        <currency_symbol/>
+        <storage_type/>
+      </meta>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>288</xloc>
+      <yloc>1184</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Select values - Loan ID Filter</name>
+    <type>SelectValues</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <fields>
+      <field>
+        <name>loan_id</name>
+        <rename>loan_id_filter</rename>
+      </field>
+      <select_unspecified>N</select_unspecified>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>800</xloc>
+      <yloc>768</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Select values 2</name>
+    <type>SelectValues</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <fields>
+      <field>
+        <name>FOO</name>
+        <rename/>
+      </field>
+      <field>
+        <name>AP</name>
+        <rename/>
+      </field>
+      <field>
+        <name>JOB_EVENT_ID</name>
+        <rename/>
+      </field>
+      <field>
+        <name>TRANSFORM_PARMS</name>
+        <rename/>
+      </field>
+      <field>
+        <name>ACTION_ID</name>
+        <rename/>
+      </field>
+      <field>
+        <name>TRIMMED_JOB_EVENT_ID</name>
+        <rename/>
+      </field>
+      <field>
+        <name>URL</name>
+        <rename/>
+      </field>
+      <field>
+        <name>RESPONSE_JSON</name>
+        <rename/>
+      </field>
+      <field>
+        <name>loan_id</name>
+        <rename/>
+      </field>
+      <field>
+        <name>loan_application_number</name>
+        <rename/>
+      </field>
+      <field>
+        <name>relation_changes_json</name>
+        <rename/>
+      </field>
+      <field>
+        <name>loan_changes_json</name>
+        <rename/>
+      </field>
+      <field>
+        <name>collateral_changes_json</name>
+        <rename/>
+      </field>
+      <field>
+        <name>relation_added</name>
+        <rename/>
+      </field>
+      <field>
+        <name>relation_modified</name>
+        <rename/>
+      </field>
+      <field>
+        <name>collateral_added</name>
+        <rename/>
+      </field>
+      <field>
+        <name>collateral_modified</name>
+        <rename/>
+      </field>
+      <field>
+        <name>ignoreParentRow</name>
+        <rename/>
+      </field>
+      <field>
+        <name>relation_added_id</name>
+        <rename/>
+      </field>
+      <field>
+        <name>relation_added_relation_type</name>
+        <rename/>
+      </field>
+      <field>
+        <name>relation_added_ownership_percentage</name>
+        <rename/>
+      </field>
+      <field>
+        <name>relation_added_dob</name>
+        <rename/>
+      </field>
+      <field>
+        <name>relation_added_first_name</name>
+        <rename/>
+      </field>
+      <field>
+        <name>relation_added_last_name</name>
+        <rename/>
+      </field>
+      <field>
+        <name>relation_added_non_us_person</name>
+        <rename/>
+      </field>
+      <field>
+        <name>relation_added_work_phone</name>
+        <rename/>
+      </field>
+      <field>
+        <name>relation_added_cell_phone</name>
+        <rename/>
+      </field>
+      <field>
+        <name>relation_added_relationship_code</name>
+        <rename/>
+      </field>
+      <field>
+        <name>relation_added_position</name>
+        <rename/>
+      </field>
+      <field>
+        <name>relation_added_tin</name>
+        <rename/>
+      </field>
+      <field>
+        <name>relation_added_tin_type</name>
+        <rename/>
+      </field>
+      <field>
+        <name>relation_added_naics_code</name>
+        <rename/>
+      </field>
+      <field>
+        <name>relation_added_naics_code_display</name>
+        <rename/>
+      </field>
+      <field>
+        <name>relation_added_is_ben_owner_by_control</name>
+        <rename/>
+      </field>
+      <field>
+        <name>relation_added_is_ben_owner_by_percentage</name>
+        <rename/>
+      </field>
+      <field>
+        <name>relation_added_fico_score</name>
+        <rename/>
+      </field>
+      <field>
+        <name>relation_added_sbss_score</name>
+        <rename/>
+      </field>
+      <field>
+        <name>loan_mod_identifier</name>
+        <rename/>
+      </field>
+      <field>
+        <name>collateral</name>
+        <rename/>
+      </field>
+      <field>
+        <name>PROCESS_DATE</name>
+        <rename/>
+      </field>
+      <select_unspecified>N</select_unspecified>
+      <meta>
+        <name>relation_added_is_ben_owner_by_control</name>
+        <rename>relation_added_is_ben_owner_by_control</rename>
+        <type>Boolean</type>
+        <length>-2</length>
+        <precision>-2</precision>
+        <conversion_mask/>
+        <date_format_lenient>false</date_format_lenient>
+        <date_format_locale/>
+        <date_format_timezone/>
+        <lenient_string_to_number>false</lenient_string_to_number>
+        <encoding/>
+        <decimal_symbol/>
+        <grouping_symbol/>
+        <currency_symbol/>
+        <storage_type/>
+      </meta>
+      <meta>
+        <name>relation_added_is_ben_owner_by_percentage</name>
+        <rename>relation_added_is_ben_owner_by_percentage</rename>
+        <type>Boolean</type>
+        <length>-2</length>
+        <precision>-2</precision>
+        <conversion_mask/>
+        <date_format_lenient>false</date_format_lenient>
+        <date_format_locale/>
+        <date_format_timezone/>
+        <lenient_string_to_number>false</lenient_string_to_number>
+        <encoding/>
+        <decimal_symbol/>
+        <grouping_symbol/>
+        <currency_symbol/>
+        <storage_type/>
+      </meta>
+      <meta>
+        <name>relation_added_fico_score</name>
+        <rename>relation_added_fico_score</rename>
+        <type>Number</type>
+        <length>-2</length>
+        <precision>-2</precision>
+        <conversion_mask/>
+        <date_format_lenient>false</date_format_lenient>
+        <date_format_locale/>
+        <date_format_timezone/>
+        <lenient_string_to_number>false</lenient_string_to_number>
+        <encoding/>
+        <decimal_symbol/>
+        <grouping_symbol/>
+        <currency_symbol/>
+        <storage_type/>
+      </meta>
+      <meta>
+        <name>relation_added_sbss_score</name>
+        <rename>relation_added_sbss_score</rename>
+        <type>Number</type>
+        <length>-2</length>
+        <precision>-2</precision>
+        <conversion_mask/>
+        <date_format_lenient>false</date_format_lenient>
+        <date_format_locale/>
+        <date_format_timezone/>
+        <lenient_string_to_number>false</lenient_string_to_number>
+        <encoding/>
+        <decimal_symbol/>
+        <grouping_symbol/>
+        <currency_symbol/>
+        <storage_type/>
+      </meta>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>288</xloc>
+      <yloc>608</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Set Message</name>
+    <type>SetVariable</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <fields>
+      <field>
+        <field_name>TRANSFORM_MSG</field_name>
+        <variable_name>TRANSFORM_MSG</variable_name>
+        <variable_type>JVM</variable_type>
+        <default_value/>
+      </field>
+    </fields>
+    <use_formatting>Y</use_formatting>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>1872</xloc>
+      <yloc>528</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Sort rows</name>
+    <type>SortRows</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <directory>%%java.io.tmpdir%%</directory>
+    <prefix>out</prefix>
+    <sort_size>100000</sort_size>
+    <free_memory/>
+    <compress>N</compress>
+    <compress_variable/>
+    <unique_rows>N</unique_rows>
+    <fields>
+      <field>
+        <name>loan_application_number</name>
+        <ascending>Y</ascending>
+        <case_sensitive>N</case_sensitive>
+        <collator_enabled>N</collator_enabled>
+        <collator_strength>0</collator_strength>
+        <presorted>N</presorted>
+      </field>
+      <field>
+        <name>relation_added_relation_type</name>
+        <ascending>Y</ascending>
+        <case_sensitive>N</case_sensitive>
+        <collator_enabled>N</collator_enabled>
+        <collator_strength>0</collator_strength>
+        <presorted>N</presorted>
+      </field>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>560</xloc>
+      <yloc>1184</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Sort rows - Loan ID - Filter Query</name>
+    <type>SortRows</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <directory>%%java.io.tmpdir%%</directory>
+    <prefix>out</prefix>
+    <sort_size>1000000</sort_size>
+    <free_memory/>
+    <compress>N</compress>
+    <compress_variable/>
+    <unique_rows>N</unique_rows>
+    <fields>
+      <field>
+        <name>loan_id_filter</name>
+        <ascending>Y</ascending>
+        <case_sensitive>N</case_sensitive>
+        <collator_enabled>N</collator_enabled>
+        <collator_strength>0</collator_strength>
+        <presorted>N</presorted>
+      </field>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>544</xloc>
+      <yloc>768</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Sort rows - Loan ID - JSON</name>
+    <type>SortRows</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <directory>%%java.io.tmpdir%%</directory>
+    <prefix>out</prefix>
+    <sort_size>1000000</sort_size>
+    <free_memory/>
+    <compress>N</compress>
+    <compress_variable/>
+    <unique_rows>N</unique_rows>
+    <fields>
+      <field>
+        <name>loan_id</name>
+        <ascending>Y</ascending>
+        <case_sensitive>N</case_sensitive>
+        <collator_enabled>N</collator_enabled>
+        <collator_strength>0</collator_strength>
+        <presorted>N</presorted>
+      </field>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>288</xloc>
+      <yloc>688</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Table output</name>
+    <type>TableOutput</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <connection>SUMMIT_TWO</connection>
+    <schema/>
+    <table>stg_lmod_onboarding_extract</table>
+    <commit>1</commit>
+    <truncate>N</truncate>
+    <ignore_errors>N</ignore_errors>
+    <use_batch>N</use_batch>
+    <specify_fields>Y</specify_fields>
+    <partitioning_enabled>N</partitioning_enabled>
+    <partitioning_field/>
+    <partitioning_daily>N</partitioning_daily>
+    <partitioning_monthly>Y</partitioning_monthly>
+    <tablename_in_field>N</tablename_in_field>
+    <tablename_field/>
+    <tablename_in_table>Y</tablename_in_table>
+    <return_keys>Y</return_keys>
+    <return_field>stg_lmod_onboarding_extract_id</return_field>
+    <fields>
+      <field>
+        <column_name>FM_JOB_EVENT_ID</column_name>
+        <stream_name>TRIMMED_JOB_EVENT_ID</stream_name>
+      </field>
+      <field>
+        <column_name>PROCESS_DATE</column_name>
+        <stream_name>PROCESS_DATE</stream_name>
+      </field>
+      <field>
+        <column_name>PROCESS_DATE_TS</column_name>
+        <stream_name>RIGHT_NOW</stream_name>
+      </field>
+      <field>
+        <column_name>STATUS_CODE</column_name>
+        <stream_name>STATUS_CODE</stream_name>
+      </field>
+      <field>
+        <column_name>STATUS_MESSAGE</column_name>
+        <stream_name>STATUS_MESSAGE</stream_name>
+      </field>
+      <field>
+        <column_name>loan_application_number</column_name>
+        <stream_name>loan_application_number</stream_name>
+      </field>
+      <field>
+        <column_name>loan_id</column_name>
+        <stream_name>loan_id</stream_name>
+      </field>
+      <field>
+        <column_name>organization_id</column_name>
+        <stream_name>organization_id</stream_name>
+      </field>
+      <field>
+        <column_name>relation_cell_phone</column_name>
+        <stream_name>relation_added_cell_phone</stream_name>
+      </field>
+      <field>
+        <column_name>relation_date_of_birth</column_name>
+        <stream_name>relation_added_dob</stream_name>
+      </field>
+      <field>
+        <column_name>relation_fico_score</column_name>
+        <stream_name>relation_added_fico_score</stream_name>
+      </field>
+      <field>
+        <column_name>relation_first_name</column_name>
+        <stream_name>relation_added_first_name</stream_name>
+      </field>
+      <field>
+        <column_name>relation_id</column_name>
+        <stream_name>relation_added_id</stream_name>
+      </field>
+      <field>
+        <column_name>relation_is_ben_owner_by_control</column_name>
+        <stream_name>relation_added_is_ben_owner_by_control</stream_name>
+      </field>
+      <field>
+        <column_name>relation_is_ben_owner_by_percentage</column_name>
+        <stream_name>relation_added_is_ben_owner_by_percentage</stream_name>
+      </field>
+      <field>
+        <column_name>relation_last_name</column_name>
+        <stream_name>relation_added_last_name</stream_name>
+      </field>
+      <field>
+        <column_name>relation_naics_code</column_name>
+        <stream_name>relation_added_naics_code</stream_name>
+      </field>
+      <field>
+        <column_name>relation_naics_code_display</column_name>
+        <stream_name>relation_added_naics_code_display</stream_name>
+      </field>
+      <field>
+        <column_name>relation_non_us_person</column_name>
+        <stream_name>relation_added_non_us_person</stream_name>
+      </field>
+      <field>
+        <column_name>relation_ownership_percentage</column_name>
+        <stream_name>relation_added_ownership_percentage</stream_name>
+      </field>
+      <field>
+        <column_name>relation_position_title</column_name>
+        <stream_name>relation_added_position</stream_name>
+      </field>
+      <field>
+        <column_name>relation_relationship_code</column_name>
+        <stream_name>relation_added_relationship_code</stream_name>
+      </field>
+      <field>
+        <column_name>relation_sbss_score</column_name>
+        <stream_name>relation_added_sbss_score</stream_name>
+      </field>
+      <field>
+        <column_name>relation_tin</column_name>
+        <stream_name>relation_added_tin</stream_name>
+      </field>
+      <field>
+        <column_name>relation_tin_type</column_name>
+        <stream_name>relation_added_tin_type</stream_name>
+      </field>
+      <field>
+        <column_name>relation_type</column_name>
+        <stream_name>relation_added_relation_type</stream_name>
+      </field>
+      <field>
+        <column_name>relation_work_phone</column_name>
+        <stream_name>relation_added_work_phone</stream_name>
+      </field>
+      <field>
+        <column_name>loan_mod_identifier</column_name>
+        <stream_name>loan_mod_identifier</stream_name>
+      </field>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>672</xloc>
+      <yloc>1184</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Update</name>
+    <type>Update</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <connection>SUMMIT_TWO</connection>
+    <skip_lookup>N</skip_lookup>
+    <commit>100</commit>
+    <use_batch>N</use_batch>
+    <error_ignored>N</error_ignored>
+    <ignore_flag_field/>
+    <lookup>
+      <schema/>
+      <table>stg_lmod_onboarding_extract</table>
+      <key>
+        <name>stg_lmod_onboarding_extract_id</name>
+        <field>id</field>
+        <condition>=</condition>
+        <name2/>
+      </key>
+      <value>
+        <name>status_code</name>
+        <rename>JSON_ERROR_STATUS_CODE</rename>
+      </value>
+      <value>
+        <name>status_message</name>
+        <rename>JSON_ERROR_STATUS_MESSAGE</rename>
+      </value>
+    </lookup>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>960</xloc>
+      <yloc>1008</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Write Config</name>
+    <type>WriteToLog</type>
+    <description/>
+    <distribute>N</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <loglevel>log_level_basic</loglevel>
+    <displayHeader>Y</displayHeader>
+    <limitRows>N</limitRows>
+    <limitRowsNumber>0</limitRowsNumber>
+    <logmessage/>
+    <fields>
+      </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>1968</xloc>
+      <yloc>304</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Write to log - Debug</name>
+    <type>WriteToLog</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <loglevel>log_level_debug</loglevel>
+    <displayHeader>Y</displayHeader>
+    <limitRows>N</limitRows>
+    <limitRowsNumber>0</limitRowsNumber>
+    <logmessage/>
+    <fields>
+      </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>1632</xloc>
+      <yloc>1184</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Write to log - Multiple Updates</name>
+    <type>WriteToLog</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <loglevel>log_level_error</loglevel>
+    <displayHeader>Y</displayHeader>
+    <limitRows>N</limitRows>
+    <limitRowsNumber>0</limitRowsNumber>
+    <logmessage/>
+    <fields>
+      </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>1408</xloc>
+      <yloc>880</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Parse More Added Relation Fields</name>
+    <type>ScriptValueMod</type>
+    <description/>
+    <distribute>N</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <compatible>N</compatible>
+    <optimizationLevel>9</optimizationLevel>
+    <jsScripts>
+      <jsScript>
+        <jsScript_type>0</jsScript_type>
+        <jsScript_name>Script 1</jsScript_name>
+        <jsScript_script>//Script here
+var ignoreParentRow = 'Y'
+var numRelations = 0
+var relation_added_id = null
+var relation_added_relation_type = null
+var relation_added_ownership_percentage = null
+var relation_added_dob = null
+var relation_added_first_name = null
+var relation_added_last_name = null
+var relation_added_non_us_person = null
+var relation_added_work_phone = null
+var relation_added_cell_phone = null
+var relation_added_relationship_code = null
+var relation_added_position = null
+var relation_added_tin = null
+var relation_added_tin_type = null
+var relation_added_naics_code = null
+var relation_added_naics_code_display = null
+var relation_added_is_ben_owner_by_control = null
+var relation_added_is_ben_owner_by_percentage = null
+var relation_added_fico_score = null
+var relation_added_sbss_score = null
+var loan_mod_identifier = "Added"
+var collateral = collateral_added
+
+if (relation_added){
+
+   var relationAddedJsonArray = JSON.parse(relation_added);
+ 	numRelations = relationAddedJsonArray.length;
+
+ //basic logging
+ writeToLog("b", "Num Relations: " + numRelations);
+
+ for (var i = 0; i &lt; numRelations; i++){
+   relation_added_id                            	 = relationAddedJsonArray[i].id
+   relation_added_relation_type                         = relationAddedJsonArray[i].relation_type
+   writeToLog("b", "Relation[" + i + "]: " + relation_added_relation_type); //basic logging
+   relation_added_ownership_percentage               = relationAddedJsonArray[i].ownership_percentage
+   relation_added_dob                                = relationAddedJsonArray[i].dob
+   relation_added_first_name                         = relationAddedJsonArray[i].first_name
+   relation_added_last_name                          = relationAddedJsonArray[i].last_name
+   relation_added_non_us_person                      = relationAddedJsonArray[i].non_us_person
+   relation_added_work_phone                         = relationAddedJsonArray[i].work_phone
+   relation_added_cell_phone                         = relationAddedJsonArray[i].cell_phone
+   relation_added_relationship_code                  = relationAddedJsonArray[i].relationship_code
+   relation_added_position                           = relationAddedJsonArray[i].added_position
+   relation_added_tin                                = relationAddedJsonArray[i].tin
+   relation_added_tin_type                           = relationAddedJsonArray[i].tin_type 
+   relation_added_naics_code                         = relationAddedJsonArray[i].naics_code
+   relation_added_naics_code_display                 = relationAddedJsonArray[i].naics_code_display
+   relation_added_is_ben_owner_by_control            = relationAddedJsonArray[i].is_ben_owner_by_control
+   relation_added_is_ben_owner_by_percentage         = relationAddedJsonArray[i].is_ben_owner_by_percentage
+   if (relationAddedJsonArray[i].sbss_score == "NA" )
+    {relation_added_sbss_score = null}
+   else 
+    {relation_added_sbss_score = relationAddedJsonArray[i].sbss_score};
+   if (relationAddedJsonArray[i].fico_score  == "NA" )
+    {relation_added_fico_score = null}
+   else 
+    {relation_added_fico_score = relationAddedJsonArray[i].fico_score};
+ 
+   newRow = createRowCopy(getOutputRowMeta().size());
+   var rowIndex = getInputRowMeta().size();
+
+   //ignoreParentRow
+   newRow[rowIndex++] = "N"
+   //indexRelations
+   newRow[rowIndex++] = relation_added_id
+   newRow[rowIndex++] = relation_added_relation_type
+   newRow[rowIndex++] = relation_added_ownership_percentage
+   newRow[rowIndex++] = relation_added_dob
+   newRow[rowIndex++] = relation_added_first_name
+   newRow[rowIndex++] = relation_added_last_name
+   newRow[rowIndex++] = relation_added_non_us_person
+   newRow[rowIndex++] = relation_added_work_phone
+   newRow[rowIndex++] = relation_added_cell_phone
+   newRow[rowIndex++] = relation_added_relationship_code
+   newRow[rowIndex++] = relation_added_position
+   newRow[rowIndex++] = relation_added_tin
+   newRow[rowIndex++] = relation_added_tin_type
+   newRow[rowIndex++] = relation_added_naics_code
+   newRow[rowIndex++] = relation_added_naics_code_display
+   newRow[rowIndex++] = relation_added_is_ben_owner_by_control
+   newRow[rowIndex++] = relation_added_is_ben_owner_by_percentage
+   newRow[rowIndex++] = relation_added_fico_score
+   newRow[rowIndex++] = relation_added_sbss_score
+   newRow[rowIndex++] = loan_mod_identifier
+   newRow[rowIndex++] = collateral
+   putRow(newRow);
+
+ } //end relations[] loop
+ }
+
+</jsScript_script>
+      </jsScript>
+    </jsScripts>
+    <fields>
+      <field>
+        <name>ignoreParentRow</name>
+        <rename>ignoreParentRow</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_id</name>
+        <rename>relation_added_id</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_relation_type</name>
+        <rename>relation_added_relation_type</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_ownership_percentage</name>
+        <rename>relation_added_ownership_percentage</rename>
+        <type>Number</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_dob</name>
+        <rename>relation_added_dob</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_first_name</name>
+        <rename>relation_added_first_name</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_last_name</name>
+        <rename>relation_added_last_name</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_non_us_person</name>
+        <rename>relation_added_non_us_person</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_work_phone</name>
+        <rename>relation_added_work_phone</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_cell_phone</name>
+        <rename>relation_added_cell_phone</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_relationship_code</name>
+        <rename>relation_added_relationship_code</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_position</name>
+        <rename>relation_added_position</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_tin</name>
+        <rename>relation_added_tin</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_tin_type</name>
+        <rename>relation_added_tin_type</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_naics_code</name>
+        <rename>relation_added_naics_code</rename>
+        <type>Number</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_naics_code_display</name>
+        <rename>relation_added_naics_code_display</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_is_ben_owner_by_control</name>
+        <rename>relation_added_is_ben_owner_by_control</rename>
+        <type>Boolean</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_is_ben_owner_by_percentage</name>
+        <rename>relation_added_is_ben_owner_by_percentage</rename>
+        <type>Boolean</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_fico_score</name>
+        <rename>relation_added_fico_score</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_sbss_score</name>
+        <rename>relation_added_sbss_score</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>loan_mod_identifier</name>
+        <rename>loan_mod_identifier</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>collateral</name>
+        <rename>collateral</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>592</xloc>
+      <yloc>384</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Pluck Out Loan Mod Fields</name>
+    <type>JsonInput</type>
+    <description/>
+    <distribute>N</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <include>N</include>
+    <include_field/>
+    <rownum>N</rownum>
+    <addresultfile>N</addresultfile>
+    <readurl>N</readurl>
+    <removeSourceField>N</removeSourceField>
+    <IsIgnoreEmptyFile>N</IsIgnoreEmptyFile>
+    <doNotFailIfNoFile>Y</doNotFailIfNoFile>
+    <ignoreMissingPath>Y</ignoreMissingPath>
+    <defaultPathLeafToNull>Y</defaultPathLeafToNull>
+    <includeNulls>N</includeNulls>
+    <rownum_field/>
+    <file>
+      <name/>
+      <filemask/>
+      <exclude_filemask/>
+      <file_required>N</file_required>
+      <include_subfolders>N</include_subfolders>
+    </file>
+    <fields>
+      <field>
+        <name>loan_id</name>
+        <path>$.*.loan_id</path>
+        <type>String</type>
+        <format/>
+        <currency/>
+        <decimal/>
+        <group/>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>both</trim_type>
+        <repeat>N</repeat>
+      </field>
+      <field>
+        <name>loan_application_number</name>
+        <path>$.*.application_number</path>
+        <type>String</type>
+        <format/>
+        <currency/>
+        <decimal/>
+        <group/>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>both</trim_type>
+        <repeat>N</repeat>
+      </field>
+      <field>
+        <name>relation_changes_json</name>
+        <path>$.*.relation_changes</path>
+        <type>String</type>
+        <format/>
+        <currency/>
+        <decimal/>
+        <group/>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>both</trim_type>
+        <repeat>N</repeat>
+      </field>
+      <field>
+        <name>loan_changes_json</name>
+        <path>$.*.loan_changes</path>
+        <type>String</type>
+        <format/>
+        <currency/>
+        <decimal/>
+        <group/>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>both</trim_type>
+        <repeat>N</repeat>
+      </field>
+      <field>
+        <name>collateral_changes_json</name>
+        <path>$.*.collateral_changes</path>
+        <type>String</type>
+        <format/>
+        <currency/>
+        <decimal/>
+        <group/>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>both</trim_type>
+        <repeat>N</repeat>
+      </field>
+      <field>
+        <name>relation_added</name>
+        <path>$.*.relation_changes.added</path>
+        <type>String</type>
+        <format/>
+        <currency/>
+        <decimal/>
+        <group/>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <repeat>N</repeat>
+      </field>
+      <field>
+        <name>relation_modified</name>
+        <path>$.*.relation_changes.modified</path>
+        <type>String</type>
+        <format/>
+        <currency/>
+        <decimal/>
+        <group/>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <repeat>N</repeat>
+      </field>
+      <field>
+        <name>relation_removed</name>
+        <path>$.*.relation_changes.removed</path>
+        <type>String</type>
+        <format/>
+        <currency/>
+        <decimal/>
+        <group/>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <repeat>N</repeat>
+      </field>
+      <field>
+        <name>collateral_added</name>
+        <path>$.*.collateral_changes.added</path>
+        <type>String</type>
+        <format/>
+        <currency/>
+        <decimal/>
+        <group/>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <repeat>N</repeat>
+      </field>
+      <field>
+        <name>collateral_modified</name>
+        <path>$.*.collateral_changes.modified</path>
+        <type>String</type>
+        <format/>
+        <currency/>
+        <decimal/>
+        <group/>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <repeat>N</repeat>
+      </field>
+      <field>
+        <name>collateral_removed</name>
+        <path>$.*.collateral_changes.removed</path>
+        <type>String</type>
+        <format/>
+        <currency/>
+        <decimal/>
+        <group/>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <repeat>N</repeat>
+      </field>
+    </fields>
+    <limit>0</limit>
+    <IsInFields>Y</IsInFields>
+    <IsAFile>N</IsAFile>
+    <valueField>RESPONSE_JSON</valueField>
+    <shortFileFieldName/>
+    <pathFieldName/>
+    <hiddenFieldName/>
+    <lastModificationTimeFieldName/>
+    <uriNameFieldName/>
+    <rootUriNameFieldName/>
+    <extensionFieldName/>
+    <sizeFieldName/>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>816</xloc>
+      <yloc>480</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Parse More Removed Relation Fields</name>
+    <type>ScriptValueMod</type>
+    <description/>
+    <distribute>N</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <compatible>N</compatible>
+    <optimizationLevel>9</optimizationLevel>
+    <jsScripts>
+      <jsScript>
+        <jsScript_type>0</jsScript_type>
+        <jsScript_name>Script 1</jsScript_name>
+        <jsScript_script>//Script here
+var ignoreParentRow = 'Y'
+var numRelations = 0
+var relation_added_id = null
+var relation_added_relation_type = null
+var relation_added_ownership_percentage = null
+var relation_added_dob = null
+var relation_added_first_name = null
+var relation_added_last_name = null
+var relation_added_non_us_person = null
+var relation_added_work_phone = null
+var relation_added_cell_phone = null
+var relation_added_relationship_code = null
+var relation_added_position = null
+var relation_added_tin = null
+var relation_added_tin_type = null
+var relation_added_naics_code = null
+var relation_added_naics_code_display = null
+var relation_added_is_ben_owner_by_control = null
+var relation_added_is_ben_owner_by_percentage = null
+var relation_added_fico_score = null
+var relation_added_sbss_score = null
+var loan_mod_identifier = "Removed"
+var collateral = collateral_removed
+
+if (relation_removed){
+
+   var relationAddedJsonArray = JSON.parse(relation_removed);
+ 	numRelations = relationAddedJsonArray.length;
+
+ //basic logging
+ writeToLog("b", "Num Relations: " + numRelations);
+
+ for (var i = 0; i &lt; numRelations; i++){
+   relation_added_id                            	 = relationAddedJsonArray[i].id
+   relation_added_relation_type                         = relationAddedJsonArray[i].relation_type
+   writeToLog("b", "Relation[" + i + "]: " + relation_added_relation_type); //basic logging
+   relation_added_ownership_percentage               = relationAddedJsonArray[i].ownership_percentage
+   relation_added_dob                                = relationAddedJsonArray[i].dob
+   relation_added_first_name                         = relationAddedJsonArray[i].first_name
+   relation_added_last_name                          = relationAddedJsonArray[i].last_name
+   relation_added_non_us_person                      = relationAddedJsonArray[i].non_us_person
+   relation_added_work_phone                         = relationAddedJsonArray[i].work_phone
+   relation_added_cell_phone                         = relationAddedJsonArray[i].cell_phone
+   relation_added_relationship_code                  = relationAddedJsonArray[i].relationship_code
+   relation_added_position                           = relationAddedJsonArray[i].added_position
+   relation_added_tin                                = relationAddedJsonArray[i].tin
+   relation_added_tin_type                           = relationAddedJsonArray[i].tin_type 
+   relation_added_naics_code                         = relationAddedJsonArray[i].naics_code
+   relation_added_naics_code_display                 = relationAddedJsonArray[i].naics_code_display
+   relation_added_is_ben_owner_by_control            = relationAddedJsonArray[i].is_ben_owner_by_control
+   relation_added_is_ben_owner_by_percentage         = relationAddedJsonArray[i].is_ben_owner_by_percentage
+   if (relationAddedJsonArray[i].sbss_score == "NA" )
+    {relation_added_sbss_score = null}
+   else 
+    {relation_added_sbss_score = relationAddedJsonArray[i].sbss_score};
+   if (relationAddedJsonArray[i].fico_score  == "NA" )
+    {relation_added_fico_score = null}
+   else 
+    {relation_added_fico_score = relationAddedJsonArray[i].fico_score};
+ 
+   newRow = createRowCopy(getOutputRowMeta().size());
+   var rowIndex = getInputRowMeta().size();
+
+   //ignoreParentRow
+   newRow[rowIndex++] = "N"
+   //indexRelations
+   newRow[rowIndex++] = relation_added_id
+   newRow[rowIndex++] = relation_added_relation_type
+   newRow[rowIndex++] = relation_added_ownership_percentage
+   newRow[rowIndex++] = relation_added_dob
+   newRow[rowIndex++] = relation_added_first_name
+   newRow[rowIndex++] = relation_added_last_name
+   newRow[rowIndex++] = relation_added_non_us_person
+   newRow[rowIndex++] = relation_added_work_phone
+   newRow[rowIndex++] = relation_added_cell_phone
+   newRow[rowIndex++] = relation_added_relationship_code
+   newRow[rowIndex++] = relation_added_position
+   newRow[rowIndex++] = relation_added_tin
+   newRow[rowIndex++] = relation_added_tin_type
+   newRow[rowIndex++] = relation_added_naics_code
+   newRow[rowIndex++] = relation_added_naics_code_display
+   newRow[rowIndex++] = relation_added_is_ben_owner_by_control
+   newRow[rowIndex++] = relation_added_is_ben_owner_by_percentage
+   newRow[rowIndex++] = relation_added_fico_score
+   newRow[rowIndex++] = relation_added_sbss_score
+   newRow[rowIndex++] = loan_mod_identifier
+   newRow[rowIndex++] = collateral
+   putRow(newRow);
+
+ } //end relations[] loop
+ }
+
+</jsScript_script>
+      </jsScript>
+    </jsScripts>
+    <fields>
+      <field>
+        <name>ignoreParentRow</name>
+        <rename>ignoreParentRow</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_id</name>
+        <rename>relation_added_id</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_relation_type</name>
+        <rename>relation_added_relation_type</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_ownership_percentage</name>
+        <rename>relation_added_ownership_percentage</rename>
+        <type>Number</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_dob</name>
+        <rename>relation_added_dob</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_first_name</name>
+        <rename>relation_added_first_name</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_last_name</name>
+        <rename>relation_added_last_name</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_non_us_person</name>
+        <rename>relation_added_non_us_person</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_work_phone</name>
+        <rename>relation_added_work_phone</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_cell_phone</name>
+        <rename>relation_added_cell_phone</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_relationship_code</name>
+        <rename>relation_added_relationship_code</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_position</name>
+        <rename>relation_added_position</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_tin</name>
+        <rename>relation_added_tin</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_tin_type</name>
+        <rename>relation_added_tin_type</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_naics_code</name>
+        <rename>relation_added_naics_code</rename>
+        <type>Number</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_naics_code_display</name>
+        <rename>relation_added_naics_code_display</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_is_ben_owner_by_control</name>
+        <rename>relation_added_is_ben_owner_by_control</rename>
+        <type>Boolean</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_is_ben_owner_by_percentage</name>
+        <rename>relation_added_is_ben_owner_by_percentage</rename>
+        <type>Boolean</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_fico_score</name>
+        <rename>relation_added_fico_score</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_sbss_score</name>
+        <rename>relation_added_sbss_score</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>loan_mod_identifier</name>
+        <rename>loan_mod_identifier</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>collateral</name>
+        <rename>collateral</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>592</xloc>
+      <yloc>480</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Append streams</name>
+    <type>Append</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <head_name>Parse More Added Relation Fields</head_name>
+    <tail_name>Parse More Removed Relation Fields</tail_name>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>416</xloc>
+      <yloc>416</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Parse More Modified Relation Fields</name>
+    <type>ScriptValueMod</type>
+    <description/>
+    <distribute>N</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <compatible>N</compatible>
+    <optimizationLevel>9</optimizationLevel>
+    <jsScripts>
+      <jsScript>
+        <jsScript_type>0</jsScript_type>
+        <jsScript_name>Script 1</jsScript_name>
+        <jsScript_script>//Script here
+var ignoreParentRow = 'Y'
+var numRelations = 0
+var relation_added_id = null
+var relation_added_relation_type = null
+var relation_added_ownership_percentage = null
+var relation_added_dob = null
+var relation_added_first_name = null
+var relation_added_last_name = null
+var relation_added_non_us_person = null
+var relation_added_work_phone = null
+var relation_added_cell_phone = null
+var relation_added_relationship_code = null
+var relation_added_position = null
+var relation_added_tin = null
+var relation_added_tin_type = null
+var relation_added_naics_code = null
+var relation_added_naics_code_display = null
+var relation_added_is_ben_owner_by_control = null
+var relation_added_is_ben_owner_by_percentage = null
+var relation_added_fico_score = null
+var relation_added_sbss_score = null
+var loan_mod_identifier = "Modified"
+var collateral = collateral_modified
+
+if (relation_modified){
+
+   var relationAddedJsonArray = JSON.parse(relation_modified);
+ 	numRelations = relationAddedJsonArray.length;
+
+ //basic logging
+ writeToLog("b", "Num Relations: " + numRelations);
+
+ for (var i = 0; i &lt; numRelations; i++){
+   relation_added_id                            	 = relationAddedJsonArray[i].id
+   relation_added_relation_type                         = relationAddedJsonArray[i].relation_type
+   writeToLog("b", "Relation[" + i + "]: " + relation_added_relation_type); //basic logging
+   relation_added_ownership_percentage               = relationAddedJsonArray[i].ownership_percentage
+   relation_added_dob                                = relationAddedJsonArray[i].dob
+   relation_added_first_name                         = relationAddedJsonArray[i].first_name
+   relation_added_last_name                          = relationAddedJsonArray[i].last_name
+   relation_added_non_us_person                      = relationAddedJsonArray[i].non_us_person
+   relation_added_work_phone                         = relationAddedJsonArray[i].work_phone
+   relation_added_cell_phone                         = relationAddedJsonArray[i].cell_phone
+   relation_added_relationship_code                  = relationAddedJsonArray[i].relationship_code
+   relation_added_position                           = relationAddedJsonArray[i].added_position
+   relation_added_tin                                = relationAddedJsonArray[i].tin
+   relation_added_tin_type                           = relationAddedJsonArray[i].tin_type 
+   relation_added_naics_code                         = relationAddedJsonArray[i].naics_code
+   relation_added_naics_code_display                 = relationAddedJsonArray[i].naics_code_display
+   relation_added_is_ben_owner_by_control            = relationAddedJsonArray[i].is_ben_owner_by_control
+   relation_added_is_ben_owner_by_percentage         = relationAddedJsonArray[i].is_ben_owner_by_percentage
+   if (relationAddedJsonArray[i].sbss_score == "NA" )
+    {relation_added_sbss_score = null}
+   else 
+    {relation_added_sbss_score = relationAddedJsonArray[i].sbss_score};
+   if (relationAddedJsonArray[i].fico_score  == "NA" )
+    {relation_added_fico_score = null}
+   else 
+    {relation_added_fico_score = relationAddedJsonArray[i].fico_score};
+ 
+   newRow = createRowCopy(getOutputRowMeta().size());
+   var rowIndex = getInputRowMeta().size();
+
+   //ignoreParentRow
+   newRow[rowIndex++] = "N"
+   //indexRelations
+   newRow[rowIndex++] = relation_added_id
+   newRow[rowIndex++] = relation_added_relation_type
+   newRow[rowIndex++] = relation_added_ownership_percentage
+   newRow[rowIndex++] = relation_added_dob
+   newRow[rowIndex++] = relation_added_first_name
+   newRow[rowIndex++] = relation_added_last_name
+   newRow[rowIndex++] = relation_added_non_us_person
+   newRow[rowIndex++] = relation_added_work_phone
+   newRow[rowIndex++] = relation_added_cell_phone
+   newRow[rowIndex++] = relation_added_relationship_code
+   newRow[rowIndex++] = relation_added_position
+   newRow[rowIndex++] = relation_added_tin
+   newRow[rowIndex++] = relation_added_tin_type
+   newRow[rowIndex++] = relation_added_naics_code
+   newRow[rowIndex++] = relation_added_naics_code_display
+   newRow[rowIndex++] = relation_added_is_ben_owner_by_control
+   newRow[rowIndex++] = relation_added_is_ben_owner_by_percentage
+   newRow[rowIndex++] = relation_added_fico_score
+   newRow[rowIndex++] = relation_added_sbss_score
+   newRow[rowIndex++] = loan_mod_identifier
+   newRow[rowIndex++] = collateral
+   putRow(newRow);
+
+ } //end relations[] loop
+ }
+
+</jsScript_script>
+      </jsScript>
+    </jsScripts>
+    <fields>
+      <field>
+        <name>ignoreParentRow</name>
+        <rename>ignoreParentRow</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_id</name>
+        <rename>relation_added_id</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_relation_type</name>
+        <rename>relation_added_relation_type</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_ownership_percentage</name>
+        <rename>relation_added_ownership_percentage</rename>
+        <type>Number</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_dob</name>
+        <rename>relation_added_dob</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_first_name</name>
+        <rename>relation_added_first_name</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_last_name</name>
+        <rename>relation_added_last_name</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_non_us_person</name>
+        <rename>relation_added_non_us_person</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_work_phone</name>
+        <rename>relation_added_work_phone</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_cell_phone</name>
+        <rename>relation_added_cell_phone</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_relationship_code</name>
+        <rename>relation_added_relationship_code</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_position</name>
+        <rename>relation_added_position</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_tin</name>
+        <rename>relation_added_tin</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_tin_type</name>
+        <rename>relation_added_tin_type</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_naics_code</name>
+        <rename>relation_added_naics_code</rename>
+        <type>Number</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_naics_code_display</name>
+        <rename>relation_added_naics_code_display</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_is_ben_owner_by_control</name>
+        <rename>relation_added_is_ben_owner_by_control</rename>
+        <type>Boolean</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_is_ben_owner_by_percentage</name>
+        <rename>relation_added_is_ben_owner_by_percentage</rename>
+        <type>Boolean</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_fico_score</name>
+        <rename>relation_added_fico_score</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>relation_added_sbss_score</name>
+        <rename>relation_added_sbss_score</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>loan_mod_identifier</name>
+        <rename>loan_mod_identifier</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+      <field>
+        <name>collateral</name>
+        <rename>collateral</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <replace>N</replace>
+      </field>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>592</xloc>
+      <yloc>608</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Append streams 2</name>
+    <type>Append</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <head_name>Append streams</head_name>
+    <tail_name>Parse More Modified Relation Fields</tail_name>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>416</xloc>
+      <yloc>496</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step_error_handling>
+  </step_error_handling>
+  <slave-step-copy-partition-distribution>
+  </slave-step-copy-partition-distribution>
+  <slave_transformation>N</slave_transformation>
+  <attributes/>
+</transformation>
